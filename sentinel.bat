@@ -21,6 +21,9 @@ if not exist "%~dp0venv\Scripts\python.exe" (
 
 REM Run from source, not the packaged sentinel.exe.
 set "AINARA_USE_SOURCE=1"
+REM Upstream's startup guard pip-installs requirements.txt, whose Linux pins
+REM cannot install on Windows; dependencies come from requirements.windows.txt.
+set "AINARA_SKIP_REQUIREMENTS_GUARD=1"
 set "AINARA_SENTINEL_MODE="
 
 echo Starting Ainara Sentinel from source...
