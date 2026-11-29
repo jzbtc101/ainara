@@ -27,6 +27,9 @@ if not exist "%~dp0node_modules\electron\dist\electron.exe" (
 )
 
 set "AINARA_USE_SOURCE=1"
+REM Upstream's startup guard pip-installs requirements.txt, whose Linux pins
+REM cannot install on Windows; dependencies come from requirements.windows.txt.
+set "AINARA_SKIP_REQUIREMENTS_GUARD=1"
 REM Explicitly cleared so a leftover value from the parent shell
 REM cannot silently start Sentinel instead of Polaris.
 set "AINARA_SENTINEL_MODE="
